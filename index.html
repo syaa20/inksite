@@ -1,0 +1,185 @@
+
+
+
+    <!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090d18">
+  <title>INK FLOW - INK STUDIO</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+
+  <header class="site-header">
+    <a class="logo" href="./">INK<span>FLOW</span></a>
+    <span class="header-note">A DIGITAL ART EXPERIENCE</span>
+    <span class="live-label">● LIVE STUDIO</span>
+  </header>
+
+  <main class="studio-page">
+
+    <section class="studio-heading">
+      <div>
+        <p class="eyebrow">INTERACTIVE LABORATORY</p>
+        <h1>INK <span>STUDIO</span></h1>
+        <p class="muted">素材とモードを選んで、自由に実験しよう。</p>
+      </div>
+      <span class="ready-pill">すぐに描けます</span>
+    </section>
+
+    <div class="canvas-shell">
+      <canvas id="inkCanvas"></canvas>
+
+      <div class="canvas-topline">
+        <span>LIVE CANVAS</span>
+        <span id="canvasStatus">READY TO CREATE</span>
+      </div>
+
+      <div class="canvas-bottomline">
+        TOUCH / DRAG TO CREATE
+      </div>
+
+      <div class="canvas-hint" id="canvasHint">
+        ここをなぞって描いてみよう
+      </div>
+    </div>
+
+    <div class="control-panel">
+
+      <section class="control-section">
+        <div class="section-heading">
+          <h2>01 — INK MATERIAL</h2>
+          <span id="materialName">WATERCOLOR</span>
+        </div>
+
+        <div class="material-grid">
+          <button class="material-button selected" data-material="watercolor">
+            <span>☁</span><b>水彩</b><small>WATERCOLOR</small>
+          </button>
+          <button class="material-button" data-material="sumi">
+            <span>墨</span><b>墨インク</b><small>SUMI</small>
+          </button>
+          <button class="material-button" data-material="neon">
+            <span>✦</span><b>ネオン</b><small>NEON</small>
+          </button>
+          <button class="material-button" data-material="alcohol">
+            <span>〰</span><b>アルコール</b><small>ALCOHOL</small>
+          </button>
+          <button class="material-button" data-material="marble">
+            <span>◎</span><b>マーブル</b><small>MARBLE</small>
+          </button>
+          <button class="material-button" data-material="pastel">
+            <span>◌</span><b>パステル</b><small>PASTEL</small>
+          </button>
+          <button class="material-button" data-material="aurora">
+            <span>✧</span><b>オーロラ</b><small>AURORA</small>
+          </button>
+          <button class="material-button" data-material="metallic">
+            <span>◇</span><b>メタリック</b><small>METALLIC</small>
+          </button>
+          <button class="material-button" data-material="smoke">
+            <span>〰</span><b>煙</b><small>SMOKE</small>
+          </button>
+          <button class="material-button" data-material="gradient">
+            <span>◒</span><b>グラデーション</b><small>GRADIENT</small>
+          </button>
+        </div>
+
+        <p class="help-text" id="materialDescription">
+          透明感のある色が、水の中にふんわり広がります。
+        </p>
+      </section>
+
+      <section class="control-section">
+        <div class="section-heading">
+          <h2>02 — EXPERIMENT MODE</h2>
+          <span>CHOOSE YOUR STYLE</span>
+        </div>
+
+        <div class="mode-grid">
+          <button class="mode-button selected" data-mode="free">
+            <b>自由に描く</b><small>FREE FLOW</small>
+          </button>
+          <button class="mode-button" data-mode="blend">
+            <b>色を混ぜる</b><small>COLOR BLEND</small>
+          </button>
+          <button class="mode-button" data-mode="burst">
+            <b>インクを弾けさせる</b><small>INK BURST</small>
+          </button>
+          <button class="mode-button" data-mode="vortex">
+            <b>渦を作る</b><small>VORTEX</small>
+          </button>
+        </div>
+
+        <p class="help-text" id="modeDescription">
+          なぞった場所にインクが流れ、自由な模様を作ります。
+        </p>
+      </section>
+
+      <section class="control-section">
+        <div class="section-heading">
+          <h2>03 — COLOR PALETTE</h2>
+          <span>SELECT A COLOR</span>
+        </div>
+
+        <div class="palette">
+          <button class="color-button selected" data-color="#20c9ed" style="--swatch:#20c9ed" aria-label="シアン"></button>
+          <button class="color-button" data-color="#e34b9b" style="--swatch:#e34b9b" aria-label="ピンク"></button>
+          <button class="color-button" data-color="#9272ff" style="--swatch:#9272ff" aria-label="紫"></button>
+          <button class="color-button" data-color="#f4a84c" style="--swatch:#f4a84c" aria-label="オレンジ"></button>
+          <button class="color-button" data-color="#72dfad" style="--swatch:#72dfad" aria-label="ミント"></button>
+          <button class="color-button" data-color="#f1e9dc" style="--swatch:#f1e9dc" aria-label="白"></button>
+        </div>
+      </section>
+
+      <section class="control-section">
+        <div class="section-heading">
+          <h2>04 — ADJUSTMENTS</h2>
+          <span>FINE TUNE</span>
+        </div>
+
+        <div class="slider-grid">
+
+          <label class="slider-control">
+            <span>広がり <output id="spreadValue">5</output></span>
+            <input id="spread" type="range" min="1" max="10" value="5">
+          </label>
+
+          <label class="slider-control">
+            <span>渦の強さ <output id="swirlValue">6</output></span>
+            <input id="swirl" type="range" min="0" max="12" value="6">
+          </label>
+
+          <label class="slider-control">
+            <span>ブラシの大きさ <output id="sizeValue">5</output></span>
+            <input id="brushSize" type="range" min="2" max="10" value="5">
+          </label>
+
+        </div>
+      </section>
+
+      <div class="action-row">
+        <button class="secondary-button" id="pauseButton">一時停止</button>
+        <button class="secondary-button" id="randomButton">ランダムな色</button>
+        <button class="secondary-button" id="clearButton">クリア</button>
+        <button class="primary-button" id="saveButton">作品を保存 ↓</button>
+      </div>
+
+    </div>
+
+    <p class="studio-caption">
+      EVERY MOVEMENT CREATES SOMETHING UNIQUE.
+    </p>
+
+  </main>
+
+  <footer>
+    <span>INK FLOW © DIGITAL ART LAB</span>
+    <span>COLOR · MOVEMENT · EXPRESSION</span>
+  </footer>
+
+</body>
+</html>
